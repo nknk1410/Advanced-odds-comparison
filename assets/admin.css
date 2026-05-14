@@ -1,0 +1,18 @@
+.aoc-admin-wrap .aoc-bookmakers input[type="url"] {
+	max-width: 680px;
+}
+
+.aoc-market-grid {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	margin: 12px 0 24px;
+	max-width: 900px;
+}
+
+.aoc-market-grid label {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 12px;
+}

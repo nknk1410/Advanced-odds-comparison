@@ -1,0 +1,86 @@
+.aoc-table-wrap {
+	border: 1px solid #d7dee8;
+	border-radius: 8px;
+	margin: 24px 0;
+	overflow-x: auto;
+	background: #fff;
+}
+
+.aoc-table-heading {
+	align-items: center;
+	background: #f6f8fb;
+	border-bottom: 1px solid #d7dee8;
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	padding: 14px 16px;
+}
+
+.aoc-table-heading span {
+	color: #58677c;
+	font-size: 14px;
+}
+
+.aoc-table {
+	border-collapse: collapse;
+	margin: 0;
+	width: 100%;
+}
+
+.aoc-table th,
+.aoc-table td {
+	border-bottom: 1px solid #e6ebf2;
+	padding: 12px 14px;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.aoc-table th {
+	color: #2f3a4a;
+	font-size: 13px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.aoc-odds-cell {
+	font-weight: 700;
+}
+
+.aoc-table tr:last-child td {
+	border-bottom: 0;
+}
+
+.aoc-empty-cell {
+	color: #7b4151;
+	font-weight: 600;
+	white-space: normal !important;
+}
+
+.aoc-bet-link {
+	background: #1267d8;
+	border-radius: 6px;
+	color: #fff;
+	display: inline-block;
+	font-weight: 700;
+	line-height: 1;
+	padding: 9px 12px;
+	text-decoration: none;
+}
+
+.aoc-bet-link:hover,
+.aoc-bet-link:focus {
+	background: #0d55b5;
+	color: #fff;
+}
+
+@media (max-width: 640px) {
+	.aoc-table-heading {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.aoc-table th,
+	.aoc-table td {
+		padding: 10px;
+	}
+}
