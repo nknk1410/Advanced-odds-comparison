@@ -134,10 +134,12 @@ class Odds_Provider {
 		$settings = $this->bookmakers->get_settings();
 		$preloaded = apply_filters( 'aoc_pre_fetch_odds', null, $bookmaker_keys, $market, $event, $source_url );
 
+		// Give production installs the first chance to supply stable API/feed data.
 		if ( is_array( $preloaded ) ) {
 			return $this->normalize_rows( $preloaded, $bookmaker_keys );
 		}
 
+		// The Odds API is preferred because protected comparison pages may block scraping.
 		if ( ! empty( $settings['api_key'] ) ) {
 			$api_rows = $this->fetch_the_odds_api_rows( $settings, $bookmaker_keys, $market, $event, $source_url );
 			$api_rows = $this->normalize_rows( $api_rows, $bookmaker_keys );
@@ -151,6 +153,7 @@ class Odds_Provider {
 			}
 		}
 
+		// Scraping is kept as a fallback/reference path and reports block reasons cleanly.
 		if ( $source_url ) {
 			$scraped_rows = $this->scraper->scrape( $source_url, $bookmaker_keys, $market, $event );
 			$scraped_rows = $this->normalize_rows( $scraped_rows, $bookmaker_keys );

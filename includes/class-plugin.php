@@ -210,7 +210,7 @@ final class Plugin {
 						<tr>
 							<td><?php echo esc_html( $row['bookmaker_name'] ); ?></td>
 							<td><?php echo wp_kses_post( implode( '<br>', array_map( 'esc_html', $row['selections'] ) ) ); ?></td>
-<td class="aoc-odds-cell"><?php echo wp_kses_post( implode( '<br>', array_map( 'esc_html', $this->format_odds_list( $row['odds'], $format ) ) ) ); ?></td>
+							<td class="aoc-odds-cell"><?php echo wp_kses_post( implode( '<br>', array_map( 'esc_html', $this->format_odds_list( $row['odds'], $format ) ) ) ); ?></td>
 							<td><?php echo esc_html( $row['updated_at'] ); ?></td>
 							<td>
 								<?php if ( ! empty( $row['link'] ) ) : ?>
@@ -243,6 +243,7 @@ final class Plugin {
 		foreach ( $odds as $row ) {
 			$bookmaker_key = isset( $row['bookmaker_key'] ) ? sanitize_key( $row['bookmaker_key'] ) : sanitize_key( $row['bookmaker_name'] );
 
+			// Keep one visible table row per bookmaker while preserving each selection/price.
 			if ( ! isset( $grouped[ $bookmaker_key ] ) ) {
 				$grouped[ $bookmaker_key ] = array(
 					'bookmaker_name' => $row['bookmaker_name'],

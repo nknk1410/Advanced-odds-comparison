@@ -59,6 +59,7 @@ class Odds_Scraper {
 		$html          = wp_remote_retrieve_body( $response );
 		$response_code = wp_remote_retrieve_response_code( $response );
 
+		// Cloudflare block pages can return HTML, but they are not usable odds pages.
 		if ( $this->is_cloudflare_block_page( $html ) ) {
 			$this->last_error = __( 'Oddschecker blocked the server request with Cloudflare, so WordPress did not receive the odds page.', 'advanced-odds-comparison' );
 			return array();
@@ -78,6 +79,7 @@ class Odds_Scraper {
 			return array();
 		}
 
+		// Try generic JSON/DOM extraction first, then the Oddschecker-specific text layout.
 		$rows = array_merge(
 			$this->extract_script_json_rows( $html, $bookmaker_keys, $event ),
 			$this->extract_dom_rows( $html, $bookmaker_keys, $event ),
